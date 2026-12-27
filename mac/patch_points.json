@@ -1,0 +1,72 @@
+{
+  "versions": {
+    "4.49.1": {
+      "arm64_slice_file_off": "0x1d10000",
+      "patch_file_offsets": {
+        "vip_check_stub_ret": "0x156374",
+        "member_type_cset_false": "0x2340bc",
+        "isvip_set1_a": "0x6bc5f4",
+        "isvip_set1_b": "0x6bd19c",
+        "isvip_and_quality": "0xdc4d5c"
+      }
+    },
+    "4.51.0": {
+      "arm64_slice_file_off": "0x1d88000",
+      "patch_file_offsets": {
+        "vip_check_stub_ret": "0x15b1dc",
+        "member_type_cset_false": "0x1fc50d8",
+        "isvip_set1_a": "0x24785dc",
+        "isvip_set1_b": "0x2479184",
+        "isvip_and_quality": "0x2ba4678"
+      }
+    },
+    "4.53.0": {
+      "arm64_slice_file_off": "0x1de4000",
+      "patch_file_offsets": {
+        "vip_check_stub_ret": "0x162904",
+        "member_type_cset_false": "0x246764",
+        "isvip_set1_a": "0x6fdd34",
+        "isvip_set1_b": "0x6fe8dc",
+        "isvip_and_quality": "0xe4b378"
+      }
+    }
+  },
+  "patches": [
+    {
+      "name": "vip_check_stub_ret",
+      "anchor_pattern_hex": "fc6fbaa9fa6701a9f85f02a9f65703a9f44f04a9fd7b05a9fd430191ffc300d1f60300aa????????????????886a683868120036000080d2",
+      "target_off_in_anchor": 0,
+      "orig": "fc6fbaa9fa6701a9f85f02a9f65703a9",
+      "patched": "c0035fd61f2003d51f2003d51f2003d5"
+    },
+    {
+      "name": "member_type_cset_false",
+      "anchor_pattern_hex": "bf0a00f1241b42fafb179f1a",
+      "target_off_in_anchor": 8,
+      "orig": "fb179f1a",
+      "patched": "1b008052"
+    },
+    {
+      "name": "isvip_set1_a",
+      "anchor_pattern_hex": "0201d03c7c0200397b060039a88355b8682200b8a8c35578",
+      "target_off_in_anchor": 4,
+      "orig": "7c0200397b060039a88355b8682200b8",
+      "patched": "3c0080527c0200397b0600391f2003d5"
+    },
+    {
+      "name": "isvip_set1_b",
+      "anchor_pattern_hex": "0b0150b8f3020039f8060039a80352b8e82200b8a8435278",
+      "target_off_in_anchor": 4,
+      "orig": "f3020039f8060039a80352b8e82200b8",
+      "patched": "33008052f3020039f80600391f2003d5"
+    },
+    {
+      "name": "isvip_and_quality",
+      "anchor_pattern_hex": "21038052090100390105003917d500a916e101a919cd02a914e10039",
+      "target_off_in_anchor": 4,
+      "orig": "090100390105003917d500a916e101a919cd02a914e10039",
+      "patched": "290080520901003901050039c91f805209e100391f2003d5"
+    }
+  ],
+  "note": "?? = 通配字节(adrp/bl 立即数随地址变化)。锚点必须在 arm64 切片内唯一命中。"
+}

@@ -1,0 +1,60 @@
+{
+  "target": "Netease GameViewer (UU远程) Windows x64 — 4.49.0.6162 / 4.52.0.7792 / 4.53.0.8416",
+  "file": "GameViewer.exe",
+  "patches": [
+    {
+      "name": "display_status_vip",
+      "anchor_find_bytes": "574881ec40010000488bd933ff89781040883940887908",
+      "orig_bytes": "40883940887908",
+      "patch_bytes": "c60101c6410801"
+    },
+    {
+      "name": "member_type",
+      "anchor_find_bytes": "574881ec40010000488bd933ff89780840883940887908",
+      "orig_bytes": "40883940887908",
+      "patch_bytes": "c60101c6410801"
+    },
+    {
+      "name": "decision_block_lower",
+      "anchor_find_bytes": "81ec400100008bd933ff89780883f9ff0f84a000000085",
+      "orig_bytes": "0f84a000000085",
+      "patch_bytes": "e9bf0000009085"
+    },
+    {
+      "name": "decision_gate",
+      "anchor_find_bytes": "899c2470010000899c2484010000381974153859087407",
+      "orig_bytes": "74153859087407",
+      "patch_bytes": "90903859087407"
+    }
+  ],
+  "versions": {
+    "4.49.0.6162": {
+      "size": 79647736,
+      "file_offsets": {
+        "display_status_vip": 13728895,
+        "member_type": 13730159,
+        "decision_block_lower": 9651505,
+        "decision_gate": 13730587
+      }
+    },
+    "4.52.0.7792": {
+      "size": 81245176,
+      "file_offsets": {
+        "display_status_vip": 13914847,
+        "member_type": 13916111,
+        "decision_block_lower": 9758689,
+        "decision_gate": 13916539
+      }
+    },
+    "4.53.0.8416": {
+      "size": 81293304,
+      "file_offsets": {
+        "display_status_vip": 13944399,
+        "member_type": 13945663,
+        "decision_block_lower": 9788481,
+        "decision_gate": 13946091
+      }
+    }
+  },
+  "note": "锚点式定位: anchor_find_bytes = 16B context + 7B orig; 全文件唯一命中; 4 处补丁 28 字节. 新版本用 uu_vip_patch.py --check 自动验证。"
+}
